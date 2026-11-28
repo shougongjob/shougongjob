@@ -56,6 +56,38 @@
       letter-spacing: .07em;
     }
 
+    .visitor-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      padding: 8px 12px;
+      border: 1px solid #e8e4d9;
+      border-radius: 999px;
+      color: #5e6255;
+      background: rgba(255, 255, 255, .72);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .visitor-indicator {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #aaa69b;
+    }
+
+    .visitor-count[data-state="online"] .visitor-indicator {
+      background: #5b9669;
+      box-shadow: 0 0 0 3px rgba(91, 150, 105, .13);
+    }
+
+    .visitor-count[data-state="offline"] .visitor-indicator {
+      background: #bd563d;
+    }
+
     .brand-mark {
       display: grid;
       width: 36px;
@@ -369,6 +401,12 @@
         border-radius: 12px;
       }
 
+      .visitor-count {
+        gap: 6px;
+        padding: 7px 9px;
+        font-size: 10px;
+      }
+
       .scan-section {
         grid-template-columns: minmax(0, 1fr);
         gap: 22px;
@@ -497,6 +535,10 @@
       <header class="brand" aria-label="手作手工活咨询">
         <span class="brand-mark" aria-hidden="true">作</span>
         <span>手作 · 手工活咨询</span>
+        <span class="visitor-count" id="visitor-count" data-state="loading" role="status" aria-live="polite">
+          <span class="visitor-indicator" aria-hidden="true"></span>
+          <span id="visitor-count-label">实时访客连接中</span>
+        </span>
       </header>
 
       <section class="scan-section" aria-labelledby="page-title">
@@ -549,5 +591,6 @@
       <p class="notice">具体工作内容及合作方式，请扫码咨询了解。</p>
     </div>
   </main>
+  <script src="visitor-counter.js" defer></script>
 </body>
 </html>
