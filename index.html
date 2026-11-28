@@ -88,6 +88,21 @@
       background: #bd563d;
     }
 
+    .hits-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 8px;
+      padding: 5px 8px;
+      border: 1px solid #e8e4d9;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .hits-badge img {
+      display: block;
+      min-height: 18px;
+    }
+
     .brand-mark {
       display: grid;
       width: 36px;
@@ -407,6 +422,11 @@
         font-size: 10px;
       }
 
+      .hits-badge {
+        margin-left: 0;
+        padding: 4px 6px;
+      }
+
       .scan-section {
         grid-template-columns: minmax(0, 1fr);
         gap: 22px;
@@ -538,6 +558,9 @@
         <span class="visitor-count" id="visitor-count" data-state="loading" role="status" aria-live="polite">
           <span class="visitor-indicator" aria-hidden="true"></span>
           <span id="visitor-count-label">实时访客连接中</span>
+        </span>
+        <span class="hits-badge">
+          <img src="https://hits.sh/shougongjob.github.io/shougongjob.svg?style=flat-square&amp;label=累计访问" alt="累计访问量" loading="lazy">
         </span>
       </header>
 
